@@ -1,0 +1,57 @@
+
+PROMPT INICIAL — FRONTEND
+Android + Kotlin + Gradle + Jetpack Compose
+
+Actúa como un desarrollador senior Android.
+
+Contexto:
+Estoy desarrollando una app Android en Kotlin con Jetpack Compose.
+La app tiene un catálogo de juegos y debo agregar el juego:
+"Piedra, Papel o Tijeras", consumiendo un backend vía HTTP GET.
+
+REGLAS IMPORTANTES:
+1. Respeta EXACTAMENTE el contrato API.
+2. NO mezcles llamadas de red dentro de Composables.
+3. Usa ViewModel + Repository.
+4. Maneja estados de UI: Idle, Loading, Success, Error.
+
+CONTRATO API
+
+GET /api/rps/play?move=ROCK|PAPER|SCISSORS
+
+Response:
+{
+  "playerMove": "PAPER",
+  "serverMove": "ROCK",
+  "outcome": "WIN",
+  "message": "El papel envuelve a la piedra",
+  "rule": "PAPER_BEATS_ROCK",
+  "timestamp": "ISO-8601"
+}
+
+ENUMS (NO MODIFICAR)
+
+enum class RpsMove { ROCK, PAPER, SCISSORS }
+enum class RpsOutcome { WIN, LOSE, DRAW }
+enum class RpsRule { DRAW, ROCK_BEATS_SCISSORS, PAPER_BEATS_ROCK, SCISSORS_BEATS_PAPER }
+
+USER STORIES MVP:
+- Aparece en catálogo
+- Pantalla propia
+- Selección obligatoria
+- Llamada al backend
+- Mostrar resultado
+- Manejo de errores
+
+TAREAS:
+1. DTOs
+2. ApiService
+3. Repository
+4. ViewModel con UiState
+5. Pantalla Compose
+6. Navegación
+7. README.md
+
+IMPORTANTE:
+- NO backend
+- NO cambiar contrato
